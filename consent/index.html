@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://wzayzeudlbaningjnrqi.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conector do iCloud — autorizar acesso</title>
+<link rel="stylesheet" href="../assets/estilo.css" integrity="sha384-eX5O5buYyc3V4GLpU0SvhAysLBhq5PWQgWmVcV6KQrLv8026TRT7/Zm59cy99R4m">
+</head>
+<body>
+<main>
+  <h1>Conector do iCloud</h1>
+  <p class="sub">Login privado. Só o dono desta conta pode autorizar.</p>
+  <p id="mensagem" role="status" aria-live="polite"></p>
+
+  <form id="form-login" hidden autocomplete="on">
+    <label>E-mail <input id="email" type="email" autocomplete="username" required maxlength="254"></label>
+    <label>Senha <input id="senha" type="password" autocomplete="current-password" required minlength="16" maxlength="200"></label>
+    <button id="entrar" class="principal" type="submit">Entrar</button>
+  </form>
+
+  <section id="sec-cadastro" hidden>
+    <img id="qr" alt="QR code para cadastrar o código no app autenticador">
+    <small>Se preferir, digite esta chave no app: <code id="segredo"></code></small>
+  </section>
+
+  <form id="form-codigo" hidden>
+    <label>Código de 6 dígitos <input id="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></label>
+    <button id="confirmar" class="principal" type="submit">Confirmar</button>
+  </form>
+
+  <section id="sec-consentimento" hidden>
+    <div class="caixa">
+      <p><strong id="cliente"></strong> pede acesso ao seu iCloud Mail e Calendário.</p>
+      <p><small>Volta para: <code id="destino"></code></small></p>
+      <p><small>Permissões: <code id="escopos"></code></small></p>
+    </div>
+    <p id="alerta" hidden>Este pedido não vem do Claude. Por segurança, só é possível negar.</p>
+    <div class="botoes">
+      <button id="negar" type="button">Negar</button>
+      <button id="permitir" class="principal" type="button">Permitir</button>
+    </div>
+  </section>
+</main>
+<script src="../assets/supabase-2.120.0.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"></script>
+<script src="../assets/app.js" integrity="sha384-nejZw9eIHEoRKGsTkPAZTmuBMC6huoGuVGvHLc69TzF1o/rcoapbaQC2CPIxG+St"></script>
+</body>
+</html>

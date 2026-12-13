@@ -1,0 +1,47 @@
+html { display: none; }
+html.visivel { display: block; }
+:root { color-scheme: light dark; --borda: #8884; --acento: #0a66d1; --erro: #c62828; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: 8vh 16px;
+}
+main { width: 100%; max-width: 400px; }
+h1 { font-size: 1.4rem; margin: 0 0 4px; }
+.sub { margin: 0 0 20px; opacity: .7; font-size: .9rem; }
+#mensagem { min-height: 1.5em; margin: 0 0 16px; }
+#mensagem.erro, #alerta { color: var(--erro); }
+form, section { display: grid; gap: 12px; }
+[hidden] { display: none !important; }
+label { display: grid; gap: 4px; font-size: .9rem; }
+input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+#codigo { letter-spacing: .3em; font-size: 1.3rem; text-align: center; }
+button {
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button.principal { background: var(--acento); border-color: var(--acento); color: #fff; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.botoes { display: flex; gap: 8px; }
+.botoes button { flex: 1; }
+#qr { width: 200px; height: 200px; background: #fff; padding: 8px; border-radius: 8px; justify-self: center; }
+code { word-break: break-all; font-size: .85rem; }
+.caixa { border: 1px solid var(--borda); border-radius: 10px; padding: 14px; display: grid; gap: 6px; }
+.caixa p { margin: 0; }
+small { opacity: .7; }
