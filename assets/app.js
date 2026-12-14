@@ -1,4 +1,4 @@
-// Página de login e consentimento do conector icloud-mcp.
+// Página de login e consentimento.
 // Segurança: sessão só na memória (nada em cookies ou localStorage), texto sempre via textContent,
 // destino do redirecionamento conferido antes de sair, e a página se recusa a rodar dentro de um frame.
 "use strict";
@@ -49,7 +49,7 @@
   const idAutorizacao = new URLSearchParams(window.location.search).get("authorization_id") ?? "";
   if (!/^[A-Za-z0-9_-]{8,128}$/.test(idAutorizacao)) {
     mostrar();
-    avisar("Pedido de autorização inválido ou ausente. Volte ao Claude e conecte o iCloud de novo.", true);
+    avisar("Pedido de autorização inválido ou ausente. Volte ao Claude e conecte de novo.", true);
     return;
   }
 
@@ -95,7 +95,7 @@
     for (const f of fatores.all ?? []) {
       if (f.status !== "verified") await sb.auth.mfa.unenroll({ factorId: f.id }).catch(() => {});
     }
-    const { data: novo, error: e3 } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "icloud-mcp" });
+    const { data: novo, error: e3 } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "login" });
     if (e3) throw e3;
     fatorId = novo.id;
     $("qr").src = novo.totp.qr_code;
